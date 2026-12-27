@@ -31,7 +31,7 @@ class VulnerableFixture(unittest.TestCase):
 
     def test_all_rule_classes_fire(self):
         self.assertEqual(rules(self.findings),
-                         {f"WPSA{ i:03d}" for i in range(1, 14)})
+                         {f"WPSA{ i:03d}" for i in range(1, 15)})
 
     def test_critical_findings_present(self):
         crit = [f for f in self.findings if f.severity == "critical"]

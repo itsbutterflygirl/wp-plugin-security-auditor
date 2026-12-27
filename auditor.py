@@ -99,6 +99,11 @@ RULES = {
                 "CWE-94",
                 "Never eval/include/unserialize request data. Use "
                 "json_decode() and fixed, allow-listed code paths."),
+    "WPSA014": ("REST write route gated only by is_user_logged_in",
+                "CWE-862",
+                "Logged-in is not authorised: check current_user_can() "
+                "with the least-privilege capability in "
+                "permission_callback, not is_user_logged_in()."),
 }
 
 SUPERGLOBALS = ("$_GET", "$_POST", "$_REQUEST", "$_COOKIE", "$_FILES")
@@ -459,6 +464,22 @@ class Auditor:
                          rel, line, snippet,
                          "REST route declares no permission_callback, so "
                          "it is reachable without authentication.")
+            elif write and "is_user_logged_in" in block \
+                    and "current_user_can" not in block:
+                cbm = re.search(r"['\"]callback['\"]\s*=>\s*([^,\]]+)",
+                                block)
+                cbody = ""
+                if cbm:
+                    cbody = "\n".join(
+                        b.body for b in functions.get(
+                            _callback_name(cbm.group(1)), []))
+                if "current_user_can" not in cbody and (
+                        not cbody or _has_any(cbody, MUTATING_CALLS)):
+                    self.add("WPSA014", "high", rel, line, snippet,
+                             "REST write route only checks "
+                             "is_user_logged_in — any logged-in user "
+                             "(e.g. subscriber) can change state; no "
+                             "current_user_can() capability check.")
             cb = re.search(r"['\"]callback['\"]\s*=>\s*([^,\]]+)", block)
             if cb and ("__return_true" in block
                        or "permission_callback" not in block):
