@@ -2,7 +2,7 @@
 
 # 🛡️ wp-plugin-security-auditor 🦋
 
-### Static security analysis for WordPress plugins — 13 rules, severity, CWE, file:line proof and a fix for every lead.
+### Static security analysis for WordPress plugins — 14 rules, severity, CWE, file:line proof and a fix for every lead.
 
 ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-e63b7a?style=flat-square)
@@ -100,6 +100,7 @@ python3 auditor.py plugin-dir --config examples/config.json
 | WPSA011 | `update_option`/`delete_option` inside a public handler or REST route | Critical |
 | WPSA012 | Payment/webhook handler, no signature verification | Critical |
 | WPSA013 | `eval`/`unserialize`/`include` on request data | Critical |
+| WPSA014 | REST write route gated only by `is_user_logged_in`, no capability check | High |
 
 Smart enough to stay quiet on the secure pattern: a public webhook that
 verifies `hash_hmac` + `hash_equals` is **not** flagged — public-by-design is

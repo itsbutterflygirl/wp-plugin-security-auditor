@@ -72,3 +72,15 @@ function vuln_unserialize() {
 	$data = $_COOKIE['prefs'];
 	return unserialize( $data );
 }
+
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'vuln/v1', '/settings', array(
+		'methods'             => 'POST',
+		'callback'            => 'vuln_update_settings',
+		'permission_callback' => 'is_user_logged_in',
+	) );
+} );
+function vuln_update_settings() {
+	update_option( 'vuln_setting', 'changed' );
+	return array( 'ok' => true );
+}
