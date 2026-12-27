@@ -1,4 +1,19 @@
-# wp-plugin-security-auditor 🦋
+<div align="center">
+
+# 🛡️ wp-plugin-security-auditor 🦋
+
+### Static security analysis for WordPress plugins — 13 rules, severity, CWE, file:line proof and a fix for every lead.
+
+![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-e63b7a?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-18_tests_passing-2dd4ee?style=flat-square)
+![Dependencies](https://img.shields.io/badge/Dependencies-Zero-7a3be6?style=flat-square)
+
+**By [Himanshu Kumari](https://itsbutterflygirl.github.io)** · Ethical Hacker · [GitHub](https://github.com/itsbutterflygirl) · [Credits & Reviews](https://itsbutterflygirl.github.io/credits.html)
+
+</div>
+
+---
 
 **Static security analysis for WordPress plugins** — one Python file, zero
 dependencies, built for the way plugin vulnerabilities actually happen.
@@ -130,3 +145,14 @@ red teamer. Portfolio: https://itsbutterflygirl.github.io ·
 GitHub: https://github.com/itsbutterflygirl
 
 MIT License.
+
+---
+
+<div align="center">
+
+Built by [**Himanshu Kumari 🦋**](https://itsbutterflygirl.github.io) — ethical hacker & cybersecurity researcher.
+Authorized testing only · Proof, not promises.
+
+[🌐 Portfolio](https://itsbutterflygirl.github.io) · [🏆 Credits & Reviews](https://itsbutterflygirl.github.io/credits.html) · [⭐ Work With Me](https://github.com/itsbutterflygirl/itsbutterflygirl/issues/1)
+
+</div>
