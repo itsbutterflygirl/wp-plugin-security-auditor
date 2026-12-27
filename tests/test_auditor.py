@@ -143,6 +143,15 @@ class InlineUnits(unittest.TestCase):
         findings = self.scan_src("<?php echo esc_html( $title );")
         self.assertEqual(findings, [])
 
+    def test_unbalanced_brace_heredoc_no_crash(self):
+        # Regression: IndexError on wp-user-frontend/booking (2026-12-27 PM
+        # sweep) — heredoc/unbalanced braces ran function end past EOF.
+        findings = self.scan_src(
+            "<?php\nfunction broken() {\n"
+            "    $s = <<<EOT\n    } not a brace\nEOT;\n"
+            "    echo $_GET['x'];\n")
+        self.assertIsInstance(findings, list)
+
     def test_inline_ignore_comment(self):
         findings = self.scan_src(
             "<?php $x = $_POST['x']; // wpsa:ignore reviewed")

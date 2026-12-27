@@ -232,7 +232,9 @@ def extract_functions(relpath: str, src: str) -> list:
                     break
             i += 1
         start = src.count("\n", 0, m.start()) + 1
-        end = src.count("\n", 0, i) + 1
+        # Unbalanced braces (heredocs, generated code) can run i past EOF;
+        # clamp so a malformed file never crashes the scan.
+        end = min(src.count("\n", 0, min(i, len(src))) + 1, len(lines))
         funcs.append(PhpFunction(
             name=m.group(1), file=relpath, start_line=start, end_line=end,
             body="\n".join(lines[start - 1:end]),
